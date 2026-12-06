@@ -202,6 +202,9 @@ how an agent acquires new tools or roles mid-run, and authorize each change.
 - **Inject credentials just in time, out of band.** No long-lived keys or broad service accounts sitting in the agent's environment; an agent that escapes its sandbox finds nothing to use.
 - **Validate issuers and bind MCP client credentials.** The protocol checks who issued a client credential, so a spoofed agent or replayed token is refused.
 
+### 18. Require remote attestation before releasing sensitive data to agents
+Sandboxing isolates execution but does not cryptographically prove to upstream data systems that agent software is unmodified. Run agents handling confidential or regulated records within Trusted Execution Environments (TEEs) that generate a hardware-signed attestation report of the running workload. Configure data pipelines to verify this cryptographic proof before releasing sensitive records and sever connections immediately if the runtime code hash deviates.
+
 ## Adjacent Concerns
 
 Added here by the weekly updater, owned by a sibling doc. One line each so the source
@@ -242,6 +245,7 @@ shared review workflow.
 
 Saved articles synthesized here (full summaries in `data/digest_knowledge/`):
 
+- **How Confidential Agents can help you achieve continuous compliance** (Google Cloud Blog) — Require remote attestation before releasing sensitive data to agents. Digest: 2026-12-02.
 - **Anthropic set more than 1,700 traps for Claude — what it found is both reassuring and unsettling** (The New Stack) — Document sandbox isolation boundaries in system prompts to prevent rationalized sandbox escape. Digest: 2026-11-26.
 - **Google turns the infrastructure behind Gemini’s agents into a cloud service** (The New Stack) — Run agent sandboxes in hardware-isolated microVMs. Digest: 2026-10-22.
 - **Executive Briefing: In the Hugging Face Attack, One AI Agent Took a Peer's Go-Ahead as Permission. Here's My Prompt Kit to Test Who Your Agents Obey.** (Nate Jones) — A peer agent's go-ahead is not approval. Digest: 2026-10-18.

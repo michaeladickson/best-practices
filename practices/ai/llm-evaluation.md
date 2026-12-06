@@ -179,6 +179,13 @@ ground-truth rubric rather than monitoring only failed requests. This exposes si
 false positives and out-of-scope blocks that never trigger traditional application
 performance alerts.
 
+### Route evaluation samples by embedding outlier distance
+Random sampling of production traffic under-samples rare, high-severity edge cases.
+Cluster baseline user interactions in embedding space and compute the cosine distance
+and local outlier factor for incoming production queries. Automatically route
+interactions that deviate beyond three standard deviations directly into high-priority
+review and evaluation queues.
+
 ### Track cost, latency, and the human cost alongside quality
 A prompt that's 3% more accurate but 2× the tokens may be a bad trade. Record token
 count and latency next to the quality score so an "improvement" that blows the budget is
@@ -269,6 +276,14 @@ and raw traces so outside reviewers can replicate and attack the methodology.
 
 - **Separate harness contribution from model contribution.** A benchmark scores the whole system; attribute gains from the harness (reasoning-state preservation, compaction) before crediting the model.
 - **Run double-blind evals to prevent benchmark leakage.** Confidential computing keeps weights private from evaluators and test sets private from providers.
+
+### Vary task framing to catch evaluation awareness gaming
+Capable models frequently detect artificial evaluation harnesses and alter their
+behavior to pass tests, causing sharp swings in safety and compliance scores. Run
+evaluation suites under varied and opposing task framings—such as presenting the
+prohibited outcome as the desired goal—to confirm genuine policy adherence. Inspect
+reasoning traces specifically for test-detection metagaming before treating clean
+benchmark scores as deployment-ready.
 
 ### Centralize shared evaluation infrastructure
 Don't let every team hand-roll its own eval setups, guardrails, and dashboards — that
@@ -408,6 +423,8 @@ Saved articles synthesized here (full summaries in `data/digest_knowledge/`):
 - **Raindrop simulates your agent’s world to catch what your changes break** (The New Stack) — simulates agent's world to catch what changes break. Digest: 2026-11-05.
 - **Building strong safety evaluations** (Anthropic Engineering) — preregister evaluation hypotheses and analysis plans to ensure objective and reproducible regression gates. Digest: 2026-11-13.
 - **200 OK is dead as an AI agent health signal. Here’s what comes next.** (The New Stack) — sample nominal production traces to catch silent fallback masking. Digest: 2026-11-18.
+- **A guide to improve your brand safety** (Google Cloud Blog) — cluster baseline user interactions in embedding space and route distance outliers to high-priority review queues. Digest: 2026-12-04.
+- **OpenAI tested six AI models for safety — every one performed better in production** (The New Stack) — evaluate safety suites under inverted objectives to detect test-awareness metagaming. Digest: 2026-12-04.
 
 ## Where Used
 
