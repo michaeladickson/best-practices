@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-11-27 23:07 UTC",
+  "fetched_at": "2026-12-06 03:33 UTC",
   "source": "https://openrouter.ai/api/v1/models",
-  "catalog_size": 476,
+  "catalog_size": 464,
   "models": {
     "anthropic/claude-opus-5": {
       "group": "Anthropic",
@@ -96,8 +96,8 @@
     "deepseek/deepseek-v3": {
       "group": "Open weight",
       "resolved_id": "deepseek/deepseek-v3.2",
-      "input": 0.26,
-      "output": 0.38,
+      "input": 0.25899999999999995,
+      "output": 0.7999999999999999,
       "batch_input": null,
       "batch_output": null,
       "context": 163840
@@ -106,7 +106,7 @@
       "group": "Open weight",
       "resolved_id": "moonshotai/kimi-k3",
       "input": 0.192,
-      "output": 16.0,
+      "output": 15.9,
       "batch_input": 2.2800000000000002,
       "batch_output": 11.399999999999999,
       "context": 1048576

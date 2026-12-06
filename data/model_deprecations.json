@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-11-27 23:07 UTC",
+  "fetched_at": "2026-12-06 03:33 UTC",
   "source": "https://aistudio.google.com/docs/deprecations",
-  "page_rows": 93,
+  "page_rows": 95,
   "models": {
     "gemini-3.8-flash-tts": {
       "section": "Gemini 3 models",
@@ -16,12 +16,12 @@
     "gemini-3.8-live": {
       "section": "Live API models",
       "shutdown": "No shutdown date announced",
-      "replacement": ""
+      "replacement": "gemini-4-live"
     },
     "gemini-3.8-live-extended-thinking": {
       "section": "Live API models",
       "shutdown": "No shutdown date announced",
-      "replacement": ""
+      "replacement": "gemini-4-live"
     },
     "gemini-3.8-flash": {
       "section": "Gemini 3 models",
