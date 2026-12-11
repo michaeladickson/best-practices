@@ -235,6 +235,7 @@ None of the above is self-enforcing — docs drift from code silently. The matur
 
 - **Probabilistic release gates** — baseline evals, drift detection, shadow validation, cost/latency guardrails — are the CI-side equivalent for pipelines whose regressions are gradual rather than binary.
 -   **Evaluate context assembly, not just final answers.** Fixed scenarios that record what was assembled, which tools ran and what permissions applied, run as a release gate.
+-   **Track cost per successful retrieval for agent search.** Benchmark agent retrieval pipelines by total expenditure per verified evidence retrieval rather than isolated single-query latency or API costs. Sum all search queries, exploratory turns, and tokens consumed reforming failed queries, then divide by the number of times the agent successfully obtained the required context to reveal the true infrastructure load and token burn caused by poor initial retrieval relevance.
 
 ## Adjacent Concerns
 
@@ -423,6 +424,7 @@ Synthesized from saved digest articles (`data/digest_knowledge/`) plus productio
 -   **The Home Repo Pattern** (Matt Pocock (AI Hero)) — Maintain a home repository for multi-repo agent context. Digest: 2026-11-12.
 -   **What’s new in OKF v0.3: enterprise-ready knowledge, use cases, and skills** (Google Cloud Blog) — Downgrade trust tiers whenever agents edit verified knowledge. Digest: 2026-11-18.
 -   **Your AI agent’s “memory problem” may be something else** (The New Stack) — Separate workflow execution state from durable memory. Digest: 2026-11-20.
+-   **One question, many searches. It’s the economics of agentic retrieval.** (The New Stack) — Track cost per successful retrieval for agent search. Digest: 2026-12-10.
 
 ## Where Used
 
