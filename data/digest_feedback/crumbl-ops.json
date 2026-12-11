@@ -362,6 +362,16 @@
           "reason": "No call site needs a calibrated classifier today, so no step was taken."
         }
       ]
+    },
+    "4248": {
+      "title": "Weekly digest 2026-12-05: ideas to evaluate",
+      "closed_at": "2026-12-07",
+      "verdicts": []
+    },
+    "4149": {
+      "title": "Weekly digest 2026-11-27: ideas to evaluate",
+      "closed_at": "2026-12-06",
+      "verdicts": []
     }
   }
 }
