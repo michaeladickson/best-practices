@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-06 03:33 UTC",
+  "fetched_at": "2026-12-11 23:14 UTC",
   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
-  "page_rows": 62,
+  "page_rows": 64,
   "callers": {
     "michaeladickson/crumbl-ops": [
       "gemini-3.5-flash",
@@ -61,6 +61,11 @@
       "section": "Gemini models",
       "retirement": "December 13, 2026",
       "replacement": "gemini-3.8-live"
+    },
+    "gemini-4-live-translate": {
+      "section": "Gemini models",
+      "retirement": "December 2, 2027 or later",
+      "replacement": ""
     },
     "gemini-3.1-flash-lite-image": {
       "section": "Gemini image models",
@@ -171,6 +176,11 @@
       "section": "Models available for shorter availability periods",
       "retirement": "January 28, 2027",
       "replacement": "gemini-4-hydrogen"
+    },
+    "gemini-nano-banana-3": {
+      "section": "Models available for shorter availability periods",
+      "retirement": "No retirement date announced",
+      "replacement": ""
     },
     "gemini-nano-banana-2.1": {
       "section": "Models available for shorter availability periods",

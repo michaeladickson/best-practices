@@ -1,6 +1,6 @@
 # Model pricing watch
 
-Source: OpenRouter `/api/v1/models` list rates, fetched 2026-12-06 03:33 UTC.
+Source: OpenRouter `/api/v1/models` list rates, fetched 2026-12-11 23:14 UTC.
 
 **These are list rates on OpenRouter's platform, not a bill.** Vertex AI
 and Bedrock price separately and are not represented here — crumbl-ops'
@@ -45,6 +45,6 @@ Regenerated weekly by `digest/model_pricing.py`.
 | Model | Input $/1M | Output $/1M | Batch in | Batch out | Context |
 |---|---|---|---|---|---|
 | `qwen/qwen3.8-max-0902` | $2.00 | $6.00 | $1.15 | $3.45 | 1,000,000 |
-| `deepseek/deepseek-v3.2` | $0.26 | $0.80 | n/a | n/a | 163,840 |
+| `deepseek/deepseek-v3.2` | $0.28 | $0.42 | n/a | n/a | 163,840 |
 | `moonshotai/kimi-k3` | $0.19 | $15.90 | $2.28 | $11.40 | 1,048,576 |
 | `google/gemma-4-31b-it` | $0.20 | $0.40 | n/a | n/a | 262,144 |

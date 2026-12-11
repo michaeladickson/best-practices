@@ -1,5 +1,5 @@
 {
-  "last_scan": "2026-12-06",
+  "last_scan": "2026-12-11",
   "domains": {
     "baynature.org": {
       "articles": 1,
@@ -29,42 +29,43 @@
       "proposed": null
     },
     "sqlite-utils.datasette.io": {
-      "articles": 3,
+      "articles": 5,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-08-14",
-      "last_seen": "2026-11-30",
+      "last_seen": "2026-12-11",
       "proposed": null
     },
     "tools.simonwillison.net": {
-      "articles": 51,
+      "articles": 53,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-08-14",
-      "last_seen": "2026-12-01",
+      "last_seen": "2026-12-07",
       "proposed": null
     },
     "static.simonwillison.net": {
-      "articles": 15,
+      "articles": 16,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-08-14",
-      "last_seen": "2026-11-24",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "blog.google": {
-      "articles": 26,
+      "articles": 28,
       "sources": [
         "Simon Willison",
         "The AI Break",
         "The New Stack",
-        "Latent Space"
+        "Latent Space",
+        "Pascal Biese (LLM Watch)"
       ],
       "first_seen": "2026-08-14",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-09",
       "proposed": "2026-09-04"
     },
     "colossus.com": {
@@ -156,12 +157,12 @@
       "proposed": "2026-10-24"
     },
     "llm.datasette.io": {
-      "articles": 16,
+      "articles": 18,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-08-21",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "openrouter.ai": {
@@ -212,12 +213,13 @@
       "proposed": null
     },
     "bun.com": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
-        "Simon Willison"
+        "Simon Willison",
+        "The New Stack"
       ],
       "first_seen": "2026-08-20",
-      "last_seen": "2026-08-20",
+      "last_seen": "2026-12-10",
       "proposed": null
     },
     "smolmachines.com": {
@@ -324,7 +326,7 @@
       "proposed": "2026-09-11"
     },
     "bloomberg.com": {
-      "articles": 9,
+      "articles": 10,
       "sources": [
         "Latent Space",
         "The New Stack",
@@ -332,7 +334,7 @@
         "FinTech Takes (Alex Johnson)"
       ],
       "first_seen": "2026-08-21",
-      "last_seen": "2026-11-24",
+      "last_seen": "2026-12-07",
       "proposed": "2026-09-18",
       "expired": "2026-10-24"
     },
@@ -383,13 +385,13 @@
       "proposed": null
     },
     "vercel.com": {
-      "articles": 14,
+      "articles": 15,
       "sources": [
         "Latent Space",
         "The New Stack"
       ],
       "first_seen": "2026-08-15",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-11",
       "proposed": "2026-09-25"
     },
     "cloudflare.com": {
@@ -431,13 +433,15 @@
       "proposed": null
     },
     "antithesis.com": {
-      "articles": 5,
+      "articles": 7,
       "sources": [
-        "The Pragmatic Engineer"
+        "The Pragmatic Engineer",
+        "SRE Weekly"
       ],
       "first_seen": "2026-08-19",
-      "last_seen": "2026-11-25",
-      "proposed": null
+      "last_seen": "2026-12-09",
+      "proposed": "2026-12-11",
+      "no_feed": true
     },
     "ad.doubleclick.net": {
       "articles": 3,
@@ -458,30 +462,30 @@
       "proposed": null
     },
     "lennysproductpass.com": {
-      "articles": 9,
+      "articles": 10,
       "sources": [
         "Lenny's Newsletter"
       ],
       "first_seen": "2026-08-18",
-      "last_seen": "2026-12-01",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "maven.com": {
-      "articles": 10,
+      "articles": 11,
       "sources": [
         "Lenny's Newsletter"
       ],
       "first_seen": "2026-08-18",
-      "last_seen": "2026-12-01",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "lennysjobs.com": {
-      "articles": 10,
+      "articles": 11,
       "sources": [
         "Lenny's Newsletter"
       ],
       "first_seen": "2026-08-18",
-      "last_seen": "2026-12-01",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "lennybot.com": {
@@ -521,12 +525,12 @@
       "proposed": null
     },
     "passionfroot.me": {
-      "articles": 28,
+      "articles": 29,
       "sources": [
         "The AI Break"
       ],
       "first_seen": "2026-08-20",
-      "last_seen": "2026-11-19",
+      "last_seen": "2026-12-07",
       "proposed": null
     },
     "voices.com": {
@@ -685,13 +689,14 @@
       "proposed": null
     },
     "axios.com": {
-      "articles": 2,
+      "articles": 3,
       "sources": [
         "The New Stack",
-        "Ruben Dominguez (The AI Corner)"
+        "Ruben Dominguez (The AI Corner)",
+        "FinTech Takes (Alex Johnson)"
       ],
       "first_seen": "2026-08-21",
-      "last_seen": "2026-10-18",
+      "last_seen": "2026-12-07",
       "proposed": null
     },
     "developer.nvidia.com": {
@@ -1042,12 +1047,13 @@
       "proposed": null
     },
     "ramp.com": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
-        "Simon Willison"
+        "Simon Willison",
+        "The Pragmatic Engineer"
       ],
       "first_seen": "2026-08-24",
-      "last_seen": "2026-08-24",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "dbreunig.com": {
@@ -1079,12 +1085,12 @@
       "proposed": null
     },
     "lovable.dev": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
         "Latent Space"
       ],
       "first_seen": "2026-08-26",
-      "last_seen": "2026-08-26",
+      "last_seen": "2026-12-11",
       "proposed": null
     },
     "eas.caltech.edu": {
@@ -1097,14 +1103,15 @@
       "proposed": null
     },
     "techcrunch.com": {
-      "articles": 17,
+      "articles": 18,
       "sources": [
         "Latent Space",
         "The New Stack",
-        "The AI Break"
+        "The AI Break",
+        "Ruben Dominguez (The AI Corner)"
       ],
       "first_seen": "2026-08-22",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-07",
       "proposed": "2026-10-02"
     },
     "simile.com": {
@@ -1117,12 +1124,12 @@
       "proposed": null
     },
     "turbopuffer.com": {
-      "articles": 13,
+      "articles": 14,
       "sources": [
         "The Pragmatic Engineer"
       ],
       "first_seen": "2026-08-26",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "stripe.dev": {
@@ -1146,14 +1153,14 @@
       "proposed": null
     },
     "shopify.engineering": {
-      "articles": 6,
+      "articles": 7,
       "sources": [
         "The Pragmatic Engineer",
         "Simon Willison",
         "The New Stack"
       ],
       "first_seen": "2026-08-25",
-      "last_seen": "2026-09-29",
+      "last_seen": "2026-12-10",
       "proposed": "2026-09-18",
       "expired": "2026-10-24"
     },
@@ -1176,13 +1183,13 @@
       "proposed": null
     },
     "workos.com": {
-      "articles": 21,
+      "articles": 25,
       "sources": [
         "Lenny's Newsletter",
         "The Pragmatic Engineer"
       ],
       "first_seen": "2026-08-24",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-12",
       "proposed": "2026-09-18",
       "expired": "2026-10-24"
     },
@@ -1465,12 +1472,12 @@
       "proposed": null
     },
     "lite.datasette.io": {
-      "articles": 13,
+      "articles": 14,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "collusion.wiki": {
@@ -1483,12 +1490,12 @@
       "proposed": null
     },
     "agent.datasette.io": {
-      "articles": 11,
+      "articles": 13,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-10",
       "proposed": null
     },
     "claude.ai": {
@@ -1880,12 +1887,12 @@
       "proposed": null
     },
     "vespa.ai": {
-      "articles": 3,
+      "articles": 4,
       "sources": [
         "The New Stack"
       ],
       "first_seen": "2026-09-03",
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-12-10",
       "proposed": null
     },
     "gigaom.com": {
@@ -1992,21 +1999,21 @@
       "proposed": null
     },
     "docs.datasette.io": {
-      "articles": 13,
+      "articles": 15,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-09-11",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "datasette.io": {
-      "articles": 9,
+      "articles": 11,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-09-11",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "alexgarcia.xyz": {
@@ -2202,12 +2209,12 @@
       "proposed": null
     },
     "hardskill.exchange": {
-      "articles": 6,
+      "articles": 7,
       "sources": [
         "Ruben Dominguez (The AI Corner)"
       ],
       "first_seen": "2026-09-10",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "surfingcomplexity.blog": {
@@ -2238,12 +2245,13 @@
       "proposed": null
     },
     "cohere.com": {
-      "articles": 2,
+      "articles": 3,
       "sources": [
-        "The New Stack"
+        "The New Stack",
+        "Simon Willison"
       ],
       "first_seen": "2026-09-11",
-      "last_seen": "2026-09-11",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "hpe.com": {
@@ -2581,14 +2589,15 @@
       "proposed": null
     },
     "ai.engineer": {
-      "articles": 34,
+      "articles": 35,
       "sources": [
         "Latent Space",
         "The Pragmatic Engineer",
-        "Simon Willison"
+        "Simon Willison",
+        "The New Stack"
       ],
       "first_seen": "2026-09-16",
-      "last_seen": "2026-11-28",
+      "last_seen": "2026-12-09",
       "proposed": "2026-11-20",
       "no_feed": true
     },
@@ -2602,14 +2611,14 @@
       "proposed": null
     },
     "docs.typesafe.ai": {
-      "articles": 4,
+      "articles": 5,
       "sources": [
         "Latent Space",
         "Simon Willison",
         "The New Stack"
       ],
       "first_seen": "2026-09-16",
-      "last_seen": "2026-10-09",
+      "last_seen": "2026-12-10",
       "proposed": "2026-11-06",
       "no_feed": true
     },
@@ -2642,13 +2651,14 @@
       "proposed": null
     },
     "metr.org": {
-      "articles": 2,
+      "articles": 3,
       "sources": [
         "Latent Space",
-        "The New Stack"
+        "The New Stack",
+        "Nate Jones"
       ],
       "first_seen": "2026-09-15",
-      "last_seen": "2026-09-16",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "gv.com": {
@@ -2679,13 +2689,13 @@
       "proposed": null
     },
     "linear.app": {
-      "articles": 9,
+      "articles": 10,
       "sources": [
         "The Pragmatic Engineer",
         "Latent Space"
       ],
       "first_seen": "2026-09-17",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-09",
       "proposed": "2026-11-20",
       "no_feed": true
     },
@@ -2726,12 +2736,12 @@
       "proposed": null
     },
     "vanta.com": {
-      "articles": 6,
+      "articles": 7,
       "sources": [
         "Lenny's Newsletter"
       ],
       "first_seen": "2026-09-14",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-12-12",
       "proposed": null
     },
     "go.productcompass.pm": {
@@ -2762,13 +2772,15 @@
       "proposed": null
     },
     "honeycomb.io": {
-      "articles": 2,
+      "articles": 4,
       "sources": [
-        "Charity Majors (Honeycomb)"
+        "Charity Majors (Honeycomb)",
+        "SRE Weekly",
+        "The New Stack"
       ],
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-21",
-      "proposed": null
+      "last_seen": "2026-12-10",
+      "proposed": "2026-12-11"
     },
     "sylvainkalache.com": {
       "articles": 2,
@@ -3009,25 +3021,26 @@
       "proposed": null
     },
     "developers.cloudflare.com": {
-      "articles": 4,
+      "articles": 6,
       "sources": [
         "Simon Willison",
-        "The New Stack"
+        "The New Stack",
+        "Latent Space"
       ],
       "first_seen": "2026-09-22",
-      "last_seen": "2026-11-26",
+      "last_seen": "2026-12-11",
       "proposed": "2026-12-06",
       "no_feed": true
     },
     "blog.cloudflare.com": {
-      "articles": 13,
+      "articles": 15,
       "sources": [
         "Simon Willison",
         "SRE Weekly",
         "The New Stack"
       ],
       "first_seen": "2026-09-22",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-11",
       "proposed": "2026-10-16",
       "expired": "2026-11-20"
     },
@@ -3536,12 +3549,12 @@
       "proposed": null
     },
     "alphaxiv.org": {
-      "articles": 2,
+      "articles": 4,
       "sources": [
         "Latent Space"
       ],
       "first_seen": "2026-10-02",
-      "last_seen": "2026-10-02",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "scmp.com": {
@@ -3646,7 +3659,8 @@
       ],
       "first_seen": "2026-09-30",
       "last_seen": "2026-12-05",
-      "proposed": "2026-11-06"
+      "proposed": "2026-11-06",
+      "expired": "2026-12-11"
     },
     "isaacflath.com": {
       "articles": 1,
@@ -4114,12 +4128,12 @@
       "proposed": null
     },
     "webflow.com": {
-      "articles": 2,
+      "articles": 3,
       "sources": [
         "The New Stack"
       ],
       "first_seen": "2026-10-08",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-10",
       "proposed": null
     },
     "oracle.com": {
@@ -4537,12 +4551,12 @@
       "proposed": null
     },
     "rain.xyz": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
         "FinTech Takes (Alex Johnson)"
       ],
       "first_seen": "2026-10-15",
-      "last_seen": "2026-10-15",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "thestreet.com": {
@@ -4708,12 +4722,12 @@
       "proposed": null
     },
     "grafana.com": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
         "The New Stack"
       ],
       "first_seen": "2026-10-14",
-      "last_seen": "2026-10-14",
+      "last_seen": "2026-12-10",
       "proposed": null
     },
     "pgedge.com": {
@@ -5049,12 +5063,12 @@
       "proposed": null
     },
     "aurosglobal.com": {
-      "articles": 2,
+      "articles": 3,
       "sources": [
         "Lenny's Newsletter"
       ],
       "first_seen": "2026-10-19",
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "refer.micro1.ai": {
@@ -5557,12 +5571,12 @@
       "proposed": null
     },
     "thevccorner.com": {
-      "articles": 6,
+      "articles": 7,
       "sources": [
         "Ruben Dominguez (The AI Corner)"
       ],
       "first_seen": "2026-10-26",
-      "last_seen": "2026-11-30",
+      "last_seen": "2026-12-07",
       "proposed": null
     },
     "mng.bz": {
@@ -5948,12 +5962,12 @@
       "proposed": null
     },
     "pragmaticsummit.com": {
-      "articles": 3,
+      "articles": 4,
       "sources": [
         "The Pragmatic Engineer"
       ],
       "first_seen": "2026-11-07",
-      "last_seen": "2026-11-10",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "entire.com": {
@@ -6413,12 +6427,13 @@
       "proposed": null
     },
     "monaco.com": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
-        "Latent Space"
+        "Latent Space",
+        "Ruben Dominguez (The AI Corner)"
       ],
       "first_seen": "2026-11-09",
-      "last_seen": "2026-11-09",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "mihaileric.com": {
@@ -6757,12 +6772,12 @@
       "proposed": null
     },
     "donate.python.org": {
-      "articles": 2,
+      "articles": 3,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-11-18",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-10",
       "proposed": null
     },
     "blog.primeradiant.com": {
@@ -6929,12 +6944,12 @@
       "proposed": null
     },
     "deepgram.com": {
-      "articles": 3,
+      "articles": 4,
       "sources": [
         "Latent Space"
       ],
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-11",
       "proposed": null
     },
     "sglang.io": {
@@ -6966,12 +6981,12 @@
       "proposed": null
     },
     "pragmaticengineer.com": {
-      "articles": 3,
+      "articles": 4,
       "sources": [
         "The Pragmatic Engineer"
       ],
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "productfaculty.com": {
@@ -7039,12 +7054,12 @@
       "proposed": null
     },
     "crossriver.com": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
         "FinTech Takes (Alex Johnson)"
       ],
       "first_seen": "2026-11-18",
-      "last_seen": "2026-11-18",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "novacredit.com": {
@@ -7346,12 +7361,12 @@
       "proposed": null
     },
     "jira.dev": {
-      "articles": 3,
+      "articles": 4,
       "sources": [
         "Latent Space"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-08",
       "proposed": null
     },
     "investor.nvidia.com": {
@@ -7400,21 +7415,23 @@
       "proposed": null
     },
     "parallel.ai": {
-      "articles": 5,
+      "articles": 6,
       "sources": [
-        "Lenny's Newsletter"
+        "Lenny's Newsletter",
+        "Latent Space"
       ],
       "first_seen": "2026-11-25",
-      "last_seen": "2026-11-30",
-      "proposed": null
+      "last_seen": "2026-12-08",
+      "proposed": "2026-12-11",
+      "no_feed": true
     },
     "givedirectly.org": {
-      "articles": 2,
+      "articles": 4,
       "sources": [
         "Lenny's Newsletter"
       ],
       "first_seen": "2026-11-23",
-      "last_seen": "2026-11-23",
+      "last_seen": "2026-12-07",
       "proposed": null
     },
     "technologyreview.com": {
@@ -7571,12 +7588,12 @@
       "proposed": null
     },
     "mintlify.com": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
         "The New Stack"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-11-26",
+      "last_seen": "2026-12-10",
       "proposed": null
     },
     "goteleport.com": {
@@ -7706,12 +7723,12 @@
       "proposed": null
     },
     "imprint.co": {
-      "articles": 3,
+      "articles": 4,
       "sources": [
         "Will Larson (Irrational Exuberance)"
       ],
       "first_seen": "2026-11-27",
-      "last_seen": "2026-11-27",
+      "last_seen": "2026-12-06",
       "proposed": null
     },
     "engineering.fb.com": {
@@ -7724,7 +7741,7 @@
       "proposed": null
     },
     "charts.datasette.io": {
-      "articles": 5,
+      "articles": 6,
       "sources": [
         "Simon Willison"
       ],
@@ -7787,12 +7804,12 @@
       "proposed": null
     },
     "atproto.com": {
-      "articles": 1,
+      "articles": 2,
       "sources": [
         "Simon Willison"
       ],
       "first_seen": "2026-12-02",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-09",
       "proposed": null
     },
     "grok.com": {
@@ -8137,6 +8154,366 @@
       ],
       "first_seen": "2026-12-02",
       "last_seen": "2026-12-02",
+      "proposed": null
+    },
+    "gitranks.com": {
+      "articles": 1,
+      "sources": [
+        "Simon Willison"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "blog.trailofbits.com": {
+      "articles": 1,
+      "sources": [
+        "Simon Willison"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "dbshare.town": {
+      "articles": 1,
+      "sources": [
+        "Simon Willison"
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "proposed": null
+    },
+    "robert.wittams.com": {
+      "articles": 1,
+      "sources": [
+        "Simon Willison"
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "proposed": null
+    },
+    "tailscale.com": {
+      "articles": 1,
+      "sources": [
+        "Simon Willison"
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "proposed": null
+    },
+    "syntax.fm": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "a16z.com": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "meta.com": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "apify.com": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "proposed": null
+    },
+    "blog.apify.com": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "proposed": null
+    },
+    "docs.parallel.ai": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "proposed": null
+    },
+    "multiplylabs.com": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "proposed": null
+    },
+    "news.mit.edu": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "proposed": null
+    },
+    "neurips.cc": {
+      "articles": 1,
+      "sources": [
+        "Latent Space"
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "proposed": null
+    },
+    "nhimg.org": {
+      "articles": 1,
+      "sources": [
+        "The Pragmatic Engineer"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "worldsbestmanagementtraining.com": {
+      "articles": 1,
+      "sources": [
+        "Lenny's Newsletter"
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "proposed": null
+    },
+    "rawsignal.ca": {
+      "articles": 1,
+      "sources": [
+        "Lenny's Newsletter"
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "proposed": null
+    },
+    "join.elevenlabs.io": {
+      "articles": 1,
+      "sources": [
+        "FinTech Takes (Alex Johnson)"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "elevenlabs.io": {
+      "articles": 1,
+      "sources": [
+        "FinTech Takes (Alex Johnson)"
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "proposed": null
+    },
+    "planetscale.com": {
+      "articles": 1,
+      "sources": [
+        "SRE Weekly"
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "proposed": null
+    },
+    "nextlm.ai": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "proposed": null
+    },
+    "cbsnews.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "gottheimer.house.gov": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "ic3.gov": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "sauleau.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "testmuai.com": {
+      "articles": 2,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "fivetran.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "getdbt.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "proposed": null
+    },
+    "netboxlabs.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "uber.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "bigdataboutique.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "yugabyte.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "cline.bot": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "proton.me": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "news.sulat.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "proposed": null
+    },
+    "intelligentartifact.com": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "proposed": null
+    },
+    "philschmid.de": {
+      "articles": 1,
+      "sources": [
+        "The New Stack"
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "proposed": null
+    },
+    "media.defense.gov": {
+      "articles": 1,
+      "sources": [
+        "Will Larson (Irrational Exuberance)"
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06",
+      "proposed": null
+    },
+    "craftingengstrategy.com": {
+      "articles": 1,
+      "sources": [
+        "Will Larson (Irrational Exuberance)"
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06",
+      "proposed": null
+    },
+    "words.filippo.io": {
+      "articles": 1,
+      "sources": [
+        "Will Larson (Irrational Exuberance)"
+      ],
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06",
       "proposed": null
     }
   }
