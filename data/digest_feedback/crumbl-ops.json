@@ -372,6 +372,17 @@
       "title": "Weekly digest 2026-11-27: ideas to evaluate",
       "closed_at": "2026-12-06",
       "verdicts": []
+    },
+    "4312": {
+      "title": "Weekly digest 2026-12-11: ideas to evaluate",
+      "closed_at": "2026-12-13",
+      "verdicts": [
+        {
+          "idea": "Audit and purge orjson from FastAPI webhook dependencies",
+          "verdict": "false-premise",
+          "reason": "orjson is not a dependency in requirements.lock, requirements.txt, or pyproject.toml, and no references to orjson or ORJSONResponse exist in src or scripts."
+        }
+      ]
     }
   }
 }
