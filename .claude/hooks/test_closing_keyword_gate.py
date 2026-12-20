@@ -589,6 +589,61 @@ def test_a_pr_command_written_as_prose_passes(monkeypatch, capsys, command):
     assert code == 0, err
 
 
+# Measured 2026-12-20: the first two exited 0 with no gh call, so a merge whose
+# body would close an open issue went through unread. Code given inline to an
+# interpreter, and gh run by Start-Process, are not parsed; they fail closed.
+@pytest.mark.parametrize("command,tool", [
+    ("python3 -c \"import os; os.system('gh pr merge 264')\"", "Bash"),
+    ("Start-Process gh -ArgumentList 'pr merge 264'", "PowerShell"),
+    ("python -c \"import subprocess; subprocess.run('gh pr create -t t -b b')\"", "Bash"),
+    ("python3 -c \"import subprocess as s; s.run(['gh', 'pr', 'merge', '264'])\"", "Bash"),
+    ("python3 -I -c \"import os; os.system('gh pr edit 264 --body x')\"", "Bash"),
+    ("python3 -Bc \"import os; os.system('gh pr merge 264')\"", "Bash"),
+    ("python3.12 -W ignore -c \"import os; os.system('gh pr merge 264')\"", "Bash"),
+    ("py -3 -c \"import os; os.system('gh pr new -t t')\"", "PowerShell"),
+    ("cd app && python3 -c \"import os; os.system('gh pr merge 264')\"", "Bash"),
+    ("node -e \"require('child_process').execSync('gh pr merge 264')\"", "Bash"),
+    ("node --eval=\"require('child_process').execSync('gh pr merge 264')\"", "Bash"),
+    ("node -p \"require('child_process').execSync('gh pr merge 264')+''\"", "Bash"),
+    ("ruby -e \"system('gh pr merge 264')\"", "Bash"),
+    ("perl -e \"system('gh pr merge 264')\"", "Bash"),
+    ("perl -MPOSIX -e \"system('gh pr merge 264')\"", "Bash"),
+    ("perl -ne \"system('gh pr merge 264')\" list.txt", "Bash"),
+    ("bash -c \"python3 -c 'import os; os.system(\\\"gh pr merge 264\\\")'\"", "Bash"),
+    ("Start-Process -FilePath gh -ArgumentList 'pr','merge','264' -Wait", "PowerShell"),
+    ("Start-Process gh -ArgumentList @('pr','merge','264') -NoNewWindow", "PowerShell"),
+    ("Start-Process -ArgumentList 'pr create -t t' -FilePath gh.exe", "PowerShell"),
+    ("saps gh -ArgumentList 'pr edit 264 --body x'", "PowerShell"),
+    ("Start-Process 'C:\\Program Files\\GitHub CLI\\gh.exe' 'pr merge 264'", "PowerShell"),
+    ("& gh -ArgumentList 'pr merge 264'", "PowerShell"),
+])
+def test_a_pr_command_run_by_another_program_fails_closed(monkeypatch, capsys, command,
+                                                          tool):
+    calls = []
+    code, err = _run(monkeypatch, capsys, command, body="clean", calls=calls, tool=tool)
+    assert code == 2 and "cannot read" in err and calls == [], err
+
+
+@pytest.mark.parametrize("command,tool", [
+    ('grep -rn "gh pr merge" .', "Bash"),
+    ("git commit -m 'block python3 -c \"gh pr merge 5\" in the gate'", "Bash"),
+    ("gh pr create --title 't' --body 'python -c runs gh pr merge 5 unseen'", "Bash"),
+    ("python3 - <<'PY'\nimport os\nos.system('gh pr merge 264')\nPY", "Bash"),
+    ("python3 scripts/check.py --note 'gh pr merge 5'", "Bash"),
+    ("python3 -m pytest -k 'gh pr merge'", "Bash"),
+    ("python3 -c \"import os; os.system('gh pr view 264')\"", "Bash"),
+    ("node -e \"console.log('ugh pr merge')\"", "Bash"),
+    ("Start-Process notepad -ArgumentList 'pr merge 264.txt'", "PowerShell"),
+    ("Start-Process gh -ArgumentList 'pr view 264'", "PowerShell"),
+    ("Select-String -Pattern 'Start-Process gh -ArgumentList pr merge' -Path *.md",
+     "PowerShell"),
+])
+def test_a_pr_command_named_beside_another_program_passes(monkeypatch, capsys, command,
+                                                          tool):
+    code, err = _run(monkeypatch, capsys, command, open_issues=(), tool=tool)
+    assert code == 0, err
+
+
 # ── #82: the reviews of the #69 copies (2026-11-09) ───────────────────────
 # A shell counts only as a command word, found in words that keep the
 # operators, newlines and quotes shlex.split drops. 30 of the 56 cases added

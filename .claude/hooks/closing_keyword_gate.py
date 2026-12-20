@@ -38,9 +38,11 @@ open on exactly the run it exists for.
 What it does not model, it blocks rather than parses. Four review rounds on
 2026-10-26 each found another shell construct the parsing misread (#69), so
 these fail closed with the reason: a `gh pr` command handed to another shell
-(`bash -c`, `eval`, `ssh`, a heredoc fed to a shell, `Invoke-Expression`);
-GH_REPO in any form but a `GH_REPO=o/r cmd` prefix; and more than one `gh pr`
-command reading `--body-file -`. A shell counts only where it runs: as the
+(`bash -c`, `eval`, `ssh`, a heredoc fed to a shell, `Invoke-Expression`),
+or to another program (code given inline to `python -c`, `node -e`, `ruby -e`
+or `perl -e`; gh run by PowerShell's `Start-Process`); GH_REPO in any form but
+a `GH_REPO=o/r cmd` prefix; and more than one `gh pr` command reading
+`--body-file -`. A shell counts only where it runs: as the
 command a statement or pipeline stage runs, read from words that keep the
 operators, newlines and quotes shlex.split drops. A shell word anywhere in the
 statement blocked a read-only `wsl -- grep "gh pr merge"`, and `|bash` was not
@@ -638,7 +640,8 @@ _GH_HOST = re.compile(r"\bGH_HOST=|\$env:GH_HOST\s*=", re.IGNORECASE)
 # to one runs, and the gate never sees its args. Text that only mentions one is
 # fine: a title, body or commit message, a grep pattern, a heredoc written to a
 # file or fed to gh as its body. Python is not counted as a shell: the live gate
-# blocked a patch script whose comment mentioned a merge (2026-10-26).
+# blocked a patch script whose comment mentioned a merge (2026-10-26). Only its
+# inline `-c` code is read (_INLINE_CODE).
 _SHELL = re.compile(r"(?:(?:ba|z|da|k|fi|s)?sh|wsl|pwsh|powershell|cmd|iex"
                     r"|invoke-expression|eval|source)(?:\.exe)?", re.IGNORECASE)
 _PROSE_FLAGS = {"-t", "--title", "-b", "--body", "--subject", "-m", "--message"}
@@ -803,6 +806,96 @@ def _prose(tokens: list[str]) -> set[int]:
     return out
 
 
+# Code an interpreter is given inline runs as surely as `bash -c`:
+# `python3 -c "import os; os.system('gh pr merge 46')"` and `node -e` merged
+# unchecked (2026-12-20). The code is not shell text, so it is not parsed: a
+# `gh pr` verb anywhere in it fails closed, quoted list form included
+# (`['gh', 'pr', 'merge']`). Only inline code counts. A script file, and
+# `python3 - <<'PY'` (the patch script above), are not read. Per interpreter:
+# the flags that take the code, then the flags that take some other value.
+_INLINE_CODE = {
+    "python": ({"-c"}, {"-W", "-X"}),
+    "py": ({"-c"}, {"-W", "-X"}),
+    "node": ({"-e", "--eval", "-p", "--print"},
+             {"-r", "--require", "--import", "--input-type"}),
+    "ruby": ({"-e"}, {"-I", "-r"}),
+    "perl": ({"-e", "-E"}, {"-I", "-M", "-m"}),
+}
+_INTERPRETER = re.compile(r"(python|py|node|ruby|perl)(?:\d+(?:\.\d+)*)?")  # python3.12
+_PR_VERB_IN_CODE = re.compile(r"(?<![\w.-])" + _PR_VERB_TEXT, re.IGNORECASE)
+
+
+def _inline_code(words: list[str], c: int, end: int) -> str | None:
+    """The code the interpreter at words[c] runs from its own command line
+    (`-c code`, `-ccode`, `perl -ne code`, `--eval=code`), or None."""
+    m = _INTERPRETER.fullmatch(_command_name(words[c]))
+    if m is None:
+        return None
+    code_flags, value_flags = _INLINE_CODE[m.group(1)]
+    short = {f[1] for f in code_flags if len(f) == 2}
+    i = c + 1
+    while i < end:
+        w = words[i]
+        if _kind(w) != "word":
+            i += 2 if _kind(w) == "redirect" else 1
+            continue
+        if w in code_flags:
+            return words[i + 1] if i + 1 < end else None
+        if w.startswith("--") and w.split("=", 1)[0] in code_flags:
+            return w.split("=", 1)[1]
+        if w in value_flags:
+            i += 2
+            continue
+        if not w.startswith("-") or w in ("-", "--"):
+            return None                 # a script, stdin, or -m module: not inline
+        if not w.startswith("--"):
+            for k, ch in enumerate(w[1:], 1):           # a cluster: -ne, -Bc, -ccode
+                if ch in short:
+                    return w[k + 1:] or (words[i + 1] if i + 1 < end else None)
+                if f"-{ch}" in value_flags or not ch.isalnum():
+                    break                               # -MData::Dumper is one value
+        i += 1
+    return None
+
+
+# PowerShell's Start-Process (`saps`, `start`) runs gh with an argument list it
+# joins itself: `Start-Process gh -ArgumentList 'pr merge 46'` merged unchecked
+# (2026-12-20). The list may be one string, `'pr','merge','46'` or `@(...)`, so
+# it is read as text: gh named anywhere in the call and `pr <verb>` in its
+# arguments fail closed. `& gh -ArgumentList ...` is read the same way.
+_START_PROCESS = {"start-process", "saps", "start"}
+_PR_VERB_IN_ARGS = re.compile(r"(?:^|\s)pr\s+(?:" + _PRE_VERB_WORD + r"\s+)*"
+                              r"(?:create|new|edit|merge)\b", re.IGNORECASE)
+
+
+def _started_process(words: list[str], c: int) -> str | None:
+    """The argument text of a `gh pr` verb Start-Process would run, or None."""
+    name = _command_name(words[c])
+    end = c + 1
+    while end < len(words) and _kind(words[end]) not in ("stmt", "pipe"):
+        end += 1                        # `@( ... )` is a group inside the call
+    args = [w for w in words[c + 1:end] if _kind(w) == "word"]
+    if name in _START_PROCESS:
+        if not any(_command_name(a) == "gh" for a in args):
+            return None
+    elif name != "gh" or not any(a.lower() in ("-argumentlist", "-args") for a in args):
+        return None
+    text = re.sub(r"[,@]", " ", " ".join(a for a in args if _command_name(a) != "gh"))
+    return text if _PR_VERB_IN_ARGS.search(text) else None
+
+
+def _run_by_other_program(words: list[str], c: int, end: int, prose: set[int]) -> str | None:
+    """The text a `gh pr` verb is hidden in when the command at words[c] is an
+    interpreter given inline code or Start-Process running gh, or None."""
+    if c in prose:
+        return None
+    code = _inline_code(words, c, end)
+    if code is not None:
+        flat = re.sub(r"[\"'`,\[\]()]", " ", code)
+        return code if _PR_VERB_IN_CODE.search(code) or _PR_VERB_IN_CODE.search(flat) else None
+    return _started_process(words, c)
+
+
 def _run_by_another_shell(words: list[str], prose: set[int], bodies: list[tuple[str, str]],
                           shell: str, depth: int = 2) -> str | None:
     """The first `gh pr` command another shell would run, or None.
@@ -833,6 +926,8 @@ def _run_by_another_shell(words: list[str], prose: set[int], bodies: list[tuple[
         end = c + 1
         while end < len(words) and _kind(words[end]) in ("word", "redirect"):
             end += 1
+        if (held := _run_by_other_program(words, c, end, prose)) is not None:
+            return held
         later = _command_name(words[c]) not in _TEXT_TOOLS
         shells = [s for s in range(c, end) if s not in prose and (s == c or later)
                   and _kind(words[s]) == "word" and _is_shell_word(words[s])]
@@ -906,8 +1001,8 @@ def main() -> int:
     if hidden := _run_by_another_shell(words, prose, bodies, shell):
         # Checked before `found`: a merge run this way is never found at all.
         print("closing_keyword_gate: a `gh pr create/edit/merge` is handed to another "
-              f"shell (\"{' '.join(hidden.split())[:80]}\"), so the gate cannot read the "
-              "command it runs. Run the `gh pr` command directly.", file=sys.stderr)
+              f"shell or program (\"{' '.join(hidden.split())[:80]}\"), so the gate cannot "
+              "read the command it runs. Run the `gh pr` command directly.", file=sys.stderr)
         return 2
     found = _pr_commands(command, shell)
     if not found:
