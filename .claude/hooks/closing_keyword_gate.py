@@ -840,20 +840,28 @@ def _inline_code(words: list[str], c: int, end: int) -> list[str]:
     if m is None:
         return []
     code_flags, value_flags = _INLINE_CODE[m.group(1)]
-    short = {f[1] for f in code_flags if len(f) == 2}
     # The shell applies a redirect wherever it stands, so `-c > /dev/null code`
     # still gives -c its code. Read with the redirect in place, the code was
-    # `/dev/null`'s neighbour and never read (wealth-mgmt PR 340 review).
-    args, j = [], c + 1
+    # `/dev/null`'s neighbour and never read (wealth-mgmt PR 340 review). The
+    # words do not say whether a digit before a redirect is its fd (`2>x`) or
+    # an argument (`-X 2 > x`), so both readings are taken: dropping it always
+    # let `-X` take `-c` as its value (wealth-mgmt PR 342 review).
+    keep, drop, j = [], [], c + 1
     while j < end:
         if _kind(words[j]) == "redirect":
             j += 2                      # the operator and its target
             continue
-        if words[j].isdigit() and j + 1 < end and _kind(words[j + 1]) == "redirect":
-            j += 1                      # the `2` of `2>`, split from it
-            continue
-        args.append(words[j])
+        keep.append(words[j])
+        if not (words[j].isdigit() and j + 1 < end and _kind(words[j + 1]) == "redirect"):
+            drop.append(words[j])
         j += 1
+    return _code_values(keep, code_flags, value_flags) + (
+        _code_values(drop, code_flags, value_flags) if drop != keep else [])
+
+
+def _code_values(args: list[str], code_flags: set[str], value_flags: set[str]) -> list[str]:
+    """The code each code flag in `args` takes (_inline_code)."""
+    short = {f[1] for f in code_flags if len(f) == 2}
     out, i = [], 0
     while i < len(args):
         w = args[i]
