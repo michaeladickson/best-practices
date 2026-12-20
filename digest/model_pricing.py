@@ -367,12 +367,42 @@ class _TableRows(HTMLParser):
 _HTML_TAG = re.compile(r"<[^>]*>")
 _MARKDOC_TAG = re.compile(r"\{%.*?%\}")
 _MD_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+_MD_ANCHOR = re.compile(r"\{#[^}]*\}")
 
 
 def _md_text(s: str) -> str:
     """A Markdoc cell or heading as the plain text a browser would show."""
-    s = _MD_LINK.sub(r"\1", _MARKDOC_TAG.sub("", s))
+    s = _MD_LINK.sub(r"\1", _MD_ANCHOR.sub("", _MARKDOC_TAG.sub("", s)))
     return " ".join(s.replace("`", "").replace("**", "").split())
+
+
+def _escaped_html_rows(page: str) -> list[tuple[str, list[str]]]:
+    """Every row of every HTML table written inside the page's escaped Markdoc,
+    tagged with the `## ` heading it sits under, like _TableRows.
+
+    From 2026-12-18 the AI Studio page still carries its content as escaped
+    Markdoc in a <pre>, but its tables are HTML (`&lt;table&gt;`) rather than
+    `{% table %}` blocks, under `## Heading {#anchor}` lines, with backticked
+    ids inside the cells (#101). The page's own tags become line breaks before
+    unescaping, so only the content's tables survive and a page with real
+    <table> markup is not read twice.
+    """
+    rows: list[tuple[str, list[str]]] = []
+    section, chunk = "", []
+
+    def flush():
+        parser = _TableRows(heading="no-heading")
+        parser.feed("\n".join(chunk))
+        rows.extend((section, [_md_text(c) for c in cells]) for _, cells in parser.rows)
+
+    for line in html.unescape(_HTML_TAG.sub("\n", page)).splitlines():
+        if line.startswith("## "):
+            flush()
+            section, chunk = _md_text(line[3:]), []
+        else:
+            chunk.append(line)
+    flush()
+    return rows
 
 
 def _markdoc_rows(page: str) -> list[tuple[str, list[str]]]:
@@ -414,8 +444,9 @@ class PageUnreadable(Exception):
 def parse_deprecations(page: str) -> dict[str, dict]:
     """Model id -> {section, shutdown, replacement} for every model row.
 
-    Reads HTML tables and Markdoc tables alike, so the page switching between
-    the two (as it did by 2026-11-06, #75) is not an outage. The column is
+    Reads HTML tables, Markdoc tables and HTML tables escaped inside Markdoc
+    alike, so the page switching between them (by 2026-11-06, #75; again by
+    2026-12-18, #101) is not an outage. The column is
     found by its "Shutdown date" header, not by position, so a reordered table
     still reads right and a renamed one fails loudly. Raises PageUnreadable
     when the page does not look like the deprecations table: a parse that
@@ -428,7 +459,7 @@ def parse_deprecations(page: str) -> dict[str, dict]:
     out: dict[str, dict] = {}
     cols: tuple[int, int | None] | None = None
     headers_seen = 0
-    for section, cells in parser.rows + _markdoc_rows(page):
+    for section, cells in parser.rows + _markdoc_rows(page) + _escaped_html_rows(page):
         lowered = [c.lower() for c in cells]
         if lowered and lowered[0] in ("model", "agent"):
             shutdown = next((i for i, c in enumerate(lowered) if "shutdown" in c), None)
