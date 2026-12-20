@@ -52,7 +52,12 @@ file/path. Count; do not characterize without a number.
    every concurrency boundary: raw threads, thread-pool `map`, callbacks and
    fire-and-forget writers. In Python, `contextvars` do not cross into a new
    `threading.Thread`, so code that resolves the tenant from a context variable inside
-   a thread gets the default tenant.
+   a thread gets the default tenant. Last, list every credential that admits a caller
+   without a user session: scheduler and webhook secrets, service tokens, API keys.
+   One process-wide secret on an app that serves several tenants' hosts lets its
+   holder in on every tenant, unless the route also checks which tenant the request
+   resolved to. Each such credential is either issued per tenant or refused outside
+   the one tenant that holds it. Count the routes it gates and the ones that check.
 2. **Data access.** Every query path that can reach tenant data without passing through
    the boundary mechanism. In pooled designs, every query that omits the tenant key;
    in silo designs, every connection opened without the tenant's resolver.
