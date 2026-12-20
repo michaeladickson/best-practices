@@ -177,6 +177,9 @@ The recurring pattern across every source: the thing that generates must not be 
 thing that accepts.
 
 - **Verifier subagents as an acceptance function.** Independent of the generating model, they enforce grounding and citation fidelity and catch the cases where it cheated. Evaluate the verifier too: most self-improving loops fail because the critic is not reliable enough to steer.
+- **Hand the verifier the artifact and its contract, never the claim.** The diff or the proposal, plus the constraints it must meet, with the author's reasoning stripped out. Keep any caller, guard or test that contradicts the claim. A reviewer told the conclusion returns agreement with it.
+- **Classify each finding in a fixed order, first match wins.** Contract misread (fix the contract, rerun); valid and actionable (change the artifact); valid trade-off (write it down for the human); noise (note what missing context caused it). Re-read the artifact before classifying instead of deferring to the reviewer.
+- **Two rounds of substantive findings with none actionable is a stop signal.** The author is validating, not reviewing; escalate to a human rather than run a third.
 - **Finders in parallel, verifiers vote.** Several agents hunt for bugs; separate verifiers vote on each finding, and only those enough agree on are posted. Style and cleanup-only findings are dropped. Anthropic A/B-tested each filter on its own PRs.
 - **Measure noise by the author's response.** Sort posted findings into fixed / said wrong / intentional / didn't matter, and count harmful findings on known-clean PRs. Catch real bugs first, cut review rounds second.
 - **Score the reviewer against an incident set.** Past revert and incident PRs, confirmed by experts; run the reviewer on them daily and keep a prompt, tool or model change only if the score rises.
@@ -211,6 +214,10 @@ Big-bang AI diffs are unreviewable, so they get rubber-stamped — that's how sl
 merges. Constrain each change to one concern, fitting existing conventions. Small
 diffs make the review checklist and the reasoning defense (*Make the agent defend its
 reasoning*, above) actually tractable.
+
+- **Take the first option that fully works.** In order: does it need to exist at all; is it already in this codebase (use it the way the surrounding code does); does the standard library or platform do it; does an installed dependency do it; can it be one line a reader gets at a glance. Only then write new code. Never add a dependency for a few lines.
+- **Small solution, complete change.** The shortest diff is the shortest one that still reaches every caller, test, fixture and config it breaks. Before editing a shared function, grep its callers and fix the root cause there once. Never trimmed: validation at trust boundaries, error handling that prevents data loss, security.
+- **Name a known shortcut where it lives.** A comment of the form `shortcut: <the limit>, <when to upgrade>` keeps a deliberate limit from reading as an oversight in the next review.
 
 ### 16. Enforce architectural boundaries in CI
 Write the architecture's rules as tests (`pytest-archon` and similar) and gate on
@@ -373,6 +380,9 @@ repo, or wire it into the shared review workflow.
 ## Sources
 
 Saved articles synthesized here (full summaries in `data/digest_knowledge/`):
+
+- **ponytail** skill (DietrichGebert/ponytail, MIT) — the smallest-complete-change ladder and the `shortcut:` comment form. Rules read from `skills/ponytail/SKILL.md`; the plugin was not installed (it adds hooks and a per-turn ledger). Integrated by hand 2026-12-20.
+- **doubt-driven-development** skill (addyosmani/agent-skills, MIT) — artifact plus contract without the claim, the finding-classification order, and the no-actionable-findings stop signal. Integrated by hand 2026-12-20.
 
 - **AI-generated tests: When they verify and when they lie** (The New Stack) — assert final outcomes instead of evidence in generated tests. Digest: 2026-12-11.
 - **Quoting Prompting Claude Fable 5.2** (Simon Willison) — grant codebase ownership in prompts to trigger refactoring. Digest: 2026-11-10.
