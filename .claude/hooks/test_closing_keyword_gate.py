@@ -616,6 +616,16 @@ def test_a_pr_command_written_as_prose_passes(monkeypatch, capsys, command):
     ("saps gh -ArgumentList 'pr edit 264 --body x'", "PowerShell"),
     ("Start-Process 'C:\\Program Files\\GitHub CLI\\gh.exe' 'pr merge 264'", "PowerShell"),
     ("& gh -ArgumentList 'pr merge 264'", "PowerShell"),
+    # The reviews of the re-copies (wealth-mgmt 339, command-center 988,
+    # crumbl-ops 4463): each passed unread on the first version.
+    ("node -pe \"require('child_process').execSync('gh pr merge 264')+''\"", "Bash"),
+    ("setsid python3 -c \"import os; os.system('gh pr merge 264')\"", "Bash"),
+    ("uv run python -c \"import os; os.system('gh pr merge 264')\"", "Bash"),
+    ("find . -exec python3 -c \"import os; os.system('gh pr merge 264')\" \\;", "Bash"),
+    ("ruby -C /tmp -e \"system('gh pr merge 264')\"", "Bash"),
+    ("node --loader x -e \"require('child_process').execSync('gh pr merge 264')\"", "Bash"),
+    ("python3 --check-hash-based-pycs always -c \"import os; os.system('gh pr merge 264')\"",
+     "Bash"),
 ])
 def test_a_pr_command_run_by_another_program_fails_closed(monkeypatch, capsys, command,
                                                           tool):

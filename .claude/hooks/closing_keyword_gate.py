@@ -811,7 +811,8 @@ def _prose(tokens: list[str]) -> set[int]:
 # unchecked (2026-12-20). The code is not shell text, so it is not parsed: a
 # `gh pr` verb anywhere in it fails closed, quoted list form included
 # (`['gh', 'pr', 'merge']`). Only inline code counts. A script file, and
-# `python3 - <<'PY'` (the patch script above), are not read. Per interpreter:
+# `python3 - <<'PY'` (the patch script above), are not read; a script's
+# own `-c` argument is (_inline_code). Per interpreter:
 # the flags that take the code, then the flags that take some other value.
 _INLINE_CODE = {
     "python": ({"-c"}, {"-W", "-X"}),
@@ -825,37 +826,49 @@ _INTERPRETER = re.compile(r"(python|py|node|ruby|perl)(?:\d+(?:\.\d+)*)?")  # py
 _PR_VERB_IN_CODE = re.compile(r"(?<![\w.-])" + _PR_VERB_TEXT, re.IGNORECASE)
 
 
-def _inline_code(words: list[str], c: int, end: int) -> str | None:
-    """The code the interpreter at words[c] runs from its own command line
-    (`-c code`, `-ccode`, `perl -ne code`, `--eval=code`), or None."""
+def _inline_code(words: list[str], c: int, end: int) -> list[str]:
+    """Every piece of code the interpreter at words[c] may run from its own
+    command line (`-c code`, `-ccode`, `perl -ne code`, `node -pe code`,
+    `--eval=code`).
+
+    The whole command is read, not up to the first word that is not a flag:
+    a value flag the tables do not list (`ruby -C /tmp -e`, `node --loader x
+    -e`) made its value look like a script, and the code after it passed
+    unread (wealth-mgmt PR 339 review). A script's own `-c` argument is read
+    too, so one that holds a `gh pr` verb fails closed."""
     m = _INTERPRETER.fullmatch(_command_name(words[c]))
     if m is None:
-        return None
+        return []
     code_flags, value_flags = _INLINE_CODE[m.group(1)]
     short = {f[1] for f in code_flags if len(f) == 2}
-    i = c + 1
+    out, i = [], c + 1
     while i < end:
         w = words[i]
+        nxt = words[i + 1] if i + 1 < end and _kind(words[i + 1]) == "word" else ""
         if _kind(w) != "word":
             i += 2 if _kind(w) == "redirect" else 1
             continue
         if w in code_flags:
-            return words[i + 1] if i + 1 < end else None
-        if w.startswith("--") and w.split("=", 1)[0] in code_flags:
-            return w.split("=", 1)[1]
-        if w in value_flags:
+            out.append(nxt)
             i += 2
             continue
-        if not w.startswith("-") or w in ("-", "--"):
-            return None                 # a script, stdin, or -m module: not inline
-        if not w.startswith("--"):
+        if w.startswith("--") and w.split("=", 1)[0] in code_flags:
+            out.append(w.split("=", 1)[1])
+        elif w in value_flags:
+            i += 1                      # skip its value
+        elif w.startswith("-") and not w.startswith("--"):
             for k, ch in enumerate(w[1:], 1):           # a cluster: -ne, -Bc, -ccode
                 if ch in short:
-                    return w[k + 1:] or (words[i + 1] if i + 1 < end else None)
+                    # `-pe` is -p then -e, with the code in the next word; read
+                    # as glued code, it was the one letter `e` (command-center
+                    # PR 988 review).
+                    rest = w[k + 1:]
+                    out.append(nxt if not rest or set(rest) <= short else rest)
+                    break
                 if f"-{ch}" in value_flags or not ch.isalnum():
                     break                               # -MData::Dumper is one value
         i += 1
-    return None
+    return out
 
 
 # PowerShell's Start-Process (`saps`, `start`) runs gh with an argument list it
@@ -889,10 +902,10 @@ def _run_by_other_program(words: list[str], c: int, end: int, prose: set[int]) -
     interpreter given inline code or Start-Process running gh, or None."""
     if c in prose:
         return None
-    code = _inline_code(words, c, end)
-    if code is not None:
+    for code in _inline_code(words, c, end):
         flat = re.sub(r"[\"'`,\[\]()]", " ", code)
-        return code if _PR_VERB_IN_CODE.search(code) or _PR_VERB_IN_CODE.search(flat) else None
+        if _PR_VERB_IN_CODE.search(code) or _PR_VERB_IN_CODE.search(flat):
+            return code
     return _started_process(words, c)
 
 
@@ -926,9 +939,13 @@ def _run_by_another_shell(words: list[str], prose: set[int], bodies: list[tuple[
         end = c + 1
         while end < len(words) and _kind(words[end]) in ("word", "redirect"):
             end += 1
-        if (held := _run_by_other_program(words, c, end, prose)) is not None:
-            return held
         later = _command_name(words[c]) not in _TEXT_TOOLS
+        # An interpreter counts where a shell does: an unlisted wrapper still
+        # runs it (`setsid python3 -c`, `uv run python -c`), and reading only
+        # the command word let those through (wealth-mgmt PR 339 review).
+        for s in range(c, end if later else c + 1):
+            if (held := _run_by_other_program(words, s, end, prose)) is not None:
+                return held
         shells = [s for s in range(c, end) if s not in prose and (s == c or later)
                   and _kind(words[s]) == "word" and _is_shell_word(words[s])]
         if not shells:
