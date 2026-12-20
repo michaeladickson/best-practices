@@ -630,6 +630,10 @@ def test_a_pr_command_written_as_prose_passes(monkeypatch, capsys, command):
     ("python3 -c > /dev/null \"import os; os.system('gh pr merge 264')\"", "Bash"),
     ("node -pe 2>&1 \"require('child_process').execSync('gh pr merge 264')+''\"", "Bash"),
     ("ruby -e 2> err.log \"system('gh pr merge 264')\"", "Bash"),
+    # wealth-mgmt PR 342 review: a spaced digit before a redirect is a value.
+    ("python3 -X 2 > /dev/null -c \"import os; os.system('gh pr merge 264')\"", "Bash"),
+    ("ruby -I 2 > /dev/null -e \"system('gh pr merge 264')\"", "Bash"),
+    ("perl -I 2 > x -e \"system('gh pr merge 264')\"", "Bash"),
 ])
 def test_a_pr_command_run_by_another_program_fails_closed(monkeypatch, capsys, command,
                                                           tool):
