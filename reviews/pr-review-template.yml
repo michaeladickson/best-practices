@@ -63,6 +63,12 @@ jobs:
     steps:
       # The job reads untrusted PR content, so egress is blocked to the list
       # below (crumbl-ops' list, built from its audit runs).
+      # release-assets.githubusercontent.com: claude-code-action's setup-bun
+      # downloads Bun from a github.com release, which redirects there. Missing
+      # from crumbl-ops' list because the block is not enforced in its private
+      # repos: wealth-mgmt's run 50658213093 (2026-12-20) reached it and a
+      # Datadog host, neither listed. Public best-practices enforces it, and
+      # its first review failed at "Install Bun" (domain not allowed).
       - name: Harden runner (egress block)
         uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411  # v2.19.4
         with:
@@ -77,6 +83,7 @@ jobs:
             codeload.github.com:443
             objects.githubusercontent.com:443
             raw.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
             *.actions.githubusercontent.com:443
 
       # fetch-depth: 0 so base and head are both reachable for `git diff`; a
