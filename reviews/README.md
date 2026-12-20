@@ -156,6 +156,12 @@ findings, a two-review cap, a per-commit `review-freshness` status and a usage g
   a read-only token, so it could not post its "Not reviewed" comment and would fail red.
   A public repo must not move to `pull_request_target` to get around this.
 
+**The harden-runner egress block holds only on a public repo.** On a private repo the
+agent runs `egress-policy: block` as audit unless the repo has a paid StepSecurity
+subscription, and the log does not say so (step-security/agent v0.16.0, `agent.go`). In
+December 2026 the private consumers' reviews reached hosts not on their lists while
+public best-practices refused one. A private copy gets an egress log, not a block.
+
 Like `workflow-template.yml`, each consumer holds its own copy: a change here needs a PR in
 each repo that adopted it.
 

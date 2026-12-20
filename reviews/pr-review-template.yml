@@ -63,6 +63,13 @@ jobs:
     steps:
       # The job reads untrusted PR content, so egress is blocked to the list
       # below (crumbl-ops' list, built from its audit runs).
+      # PUBLIC REPOS ONLY. On a private repo harden-runner's agent switches
+      # block to audit unless the repo has a paid StepSecurity subscription
+      # (step-security/agent v0.16.0, agent.go, the config.Private branch;
+      # the README lists private-repo support under Enterprise), and the run
+      # log does not say so. In a private copy, rename this step "egress
+      # audit only, private repo" and say so in this comment: nothing is
+      # refused there.
       # release-assets.githubusercontent.com: claude-code-action's setup-bun
       # downloads Bun from a github.com release, which redirects there. Missing
       # from crumbl-ops' list because the block is not enforced in its private
