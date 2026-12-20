@@ -102,7 +102,9 @@ as a single comment. It reviews when a PR opens or leaves draft, and again whene
 merge time, a deeper audit on cadence.
 
 **Where it runs:** command-center (this template's source, merged 2026-10-21) and
-wealth-mgmt (first adoption from the template, its PR #285). crumbl-ops
+wealth-mgmt (first adoption from the template, its PR #285), and best-practices itself
+(added 2026-12-20, after the closing-gate rounds #103 to #107 were each merged on pytest
+alone and reviewed only when consumer repos re-copied the hook). crumbl-ops
 runs a heavier variant with a merge hook that holds on `[Important]` Medium-or-above
 findings, a two-review cap, a per-commit `review-freshness` status and a usage gate.
 
@@ -150,6 +152,9 @@ findings, a two-review cap, a per-commit `review-freshness` status and a usage g
   gets Read/Glob/Grep/Write and nothing else.
 - **Label events get their own concurrency group:** otherwise adding any other label
   cancels the real review.
+- **Fork PRs are skipped at the job `if:`:** a fork's `pull_request` run has no secrets and
+  a read-only token, so it could not post its "Not reviewed" comment and would fail red.
+  A public repo must not move to `pull_request_target` to get around this.
 
 Like `workflow-template.yml`, each consumer holds its own copy: a change here needs a PR in
 each repo that adopted it.

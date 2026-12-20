@@ -37,8 +37,14 @@ from digest import model_pricing
 # lines it was not asked to touch (the structural validator passes that) and
 # recorded verdicts for issues closed with no evaluation. The comparison, with
 # token counts and cost, is on #78.
+#
+# claude-opus-5-5 is the per-PR review in .github/workflows/pr-review.yml
+# (claude-code-action, CLAUDE_CODE_OAUTH_TOKEN), the model its template ships
+# with. It touches no digest output, so the Gemini comparison steps above do
+# not apply to it; the watch tests below cover Gemini ids only.
 EXPECTED_MODEL_STRINGS = {
     "gemini-3.8-flash",
+    "claude-opus-5-5",
 }
 
 _ROOT = Path(__file__).resolve().parent.parent
