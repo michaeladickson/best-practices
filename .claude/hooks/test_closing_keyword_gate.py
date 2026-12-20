@@ -626,6 +626,10 @@ def test_a_pr_command_written_as_prose_passes(monkeypatch, capsys, command):
     ("node --loader x -e \"require('child_process').execSync('gh pr merge 264')\"", "Bash"),
     ("python3 --check-hash-based-pycs always -c \"import os; os.system('gh pr merge 264')\"",
      "Bash"),
+    # wealth-mgmt PR 340 review: a redirect between the flag and its code.
+    ("python3 -c > /dev/null \"import os; os.system('gh pr merge 264')\"", "Bash"),
+    ("node -pe 2>&1 \"require('child_process').execSync('gh pr merge 264')+''\"", "Bash"),
+    ("ruby -e 2> err.log \"system('gh pr merge 264')\"", "Bash"),
 ])
 def test_a_pr_command_run_by_another_program_fails_closed(monkeypatch, capsys, command,
                                                           tool):

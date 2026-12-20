@@ -841,13 +841,23 @@ def _inline_code(words: list[str], c: int, end: int) -> list[str]:
         return []
     code_flags, value_flags = _INLINE_CODE[m.group(1)]
     short = {f[1] for f in code_flags if len(f) == 2}
-    out, i = [], c + 1
-    while i < end:
-        w = words[i]
-        nxt = words[i + 1] if i + 1 < end and _kind(words[i + 1]) == "word" else ""
-        if _kind(w) != "word":
-            i += 2 if _kind(w) == "redirect" else 1
+    # The shell applies a redirect wherever it stands, so `-c > /dev/null code`
+    # still gives -c its code. Read with the redirect in place, the code was
+    # `/dev/null`'s neighbour and never read (wealth-mgmt PR 340 review).
+    args, j = [], c + 1
+    while j < end:
+        if _kind(words[j]) == "redirect":
+            j += 2                      # the operator and its target
             continue
+        if words[j].isdigit() and j + 1 < end and _kind(words[j + 1]) == "redirect":
+            j += 1                      # the `2` of `2>`, split from it
+            continue
+        args.append(words[j])
+        j += 1
+    out, i = [], 0
+    while i < len(args):
+        w = args[i]
+        nxt = args[i + 1] if i + 1 < len(args) else ""
         if w in code_flags:
             out.append(nxt)
             i += 2
