@@ -12,6 +12,9 @@ one has had, and every test runs against both.
   client-side and carries its content as HTML-escaped Markdoc in a <pre>:
   `{% table %}` blocks, one `* cell` line per cell, `---` between rows,
   backticked model ids.
+- escaped-html: aistudio.google.com from 2026-12-18 (#101). Same <pre>, but
+  the tables are HTML escaped inside the Markdoc, under `## Heading {#anchor}`
+  lines.
 """
 import html
 import json
@@ -47,7 +50,29 @@ def _markdoc_page(rows, header=HEADER):
             f"<pre>{html.escape(md)}</pre></body></html>")
 
 
-@pytest.fixture(params=[_html_page, _markdoc_page], ids=["html", "markdoc"])
+def _escaped_html_page(rows, header=HEADER):
+    """As served from 2026-12-18 (#101): still escaped Markdoc in a <pre>, but
+    each table is HTML under a `## Heading {#anchor}` line, every cell padded
+    with blank lines, ids backticked, and the first body row written with <th>."""
+    def cell(tag, c):
+        c = f"`{c}`" if c.startswith("gemini-") else c
+        return f"<{tag}>\n\n{c}\n\n</{tag}>" if c else f"<{tag}></{tag}>"
+
+    head = "<tr>\n" + "\n".join(cell("th", h) for h in header) + "\n</tr>"
+    body = "\n".join(
+        "<tr>\n" + "\n".join(cell("th" if i == 0 else "td", c) for c in r) + "\n</tr>"
+        for i, r in enumerate(rows))
+    md = ("# Gemini deprecations\n\nShutdown dates are tracked on this page.\n\n"
+          "## Gemini 2.5 Flash models {#gemini-2.5-flash-models}\n\n"
+          f"<table>\n<thead>\n{head}\n</thead>\n<tbody>\n"
+          '<tr>\n<td colspan="4">\n\nPreview models\n\n</td>\n</tr>\n'
+          f"{body}\n</tbody>\n</table>\n")
+    return ("<html><head><script>var app = {};</script></head><body><app-root></app-root>"
+            f"<pre>{html.escape(md)}</pre></body></html>")
+
+
+@pytest.fixture(params=[_html_page, _markdoc_page, _escaped_html_page],
+                ids=["html", "markdoc", "escaped-html"])
 def page_of(request):
     return request.param
 
