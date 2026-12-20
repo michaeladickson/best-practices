@@ -150,6 +150,9 @@ findings, a two-review cap, a per-commit `review-freshness` status and a usage g
   reviewer reads.
 - **`--tools`, not just `--allowedTools`:** the reviewer reads untrusted content, so it
   gets Read/Glob/Grep/Write and nothing else.
+- **`--strict-mcp-config`, not a `mv` of `.mcp.json`:** on a pull_request run the action
+  restores `.mcp.json` from the base branch before Claude starts, so moving it aside
+  does nothing. The flag makes the CLI load only servers passed with `--mcp-config`.
 - **Label events get their own concurrency group:** otherwise adding any other label
   cancels the real review.
 - **Fork PRs are skipped at the job `if:`:** a fork's `pull_request` run has no secrets and

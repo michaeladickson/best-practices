@@ -193,10 +193,11 @@ jobs:
             cp "$RULES" pr-review-rules.md
           fi
 
-      # No MCP servers for a repo-file-only review; a PR could add one.
-      - name: Hide .mcp.json
-        if: steps.token.outputs.present == 'true' && steps.check_changes.outputs.edits_review_workflow != 'true'
-        run: mv .mcp.json .mcp.json.bak 2>/dev/null || true
+      # No MCP servers for a repo-file-only review. Not by moving .mcp.json
+      # aside: on a pull_request run claude-code-action restores it from the
+      # base branch before Claude starts, which undid exactly that step in
+      # crumbl-ops (its review reached its own MCP server, 2026-12-20).
+      # --strict-mcp-config in claude_args makes the CLI ignore .mcp.json.
 
       - name: Run Claude PR review
         id: review
@@ -239,6 +240,7 @@ jobs:
             --effort medium
             --tools Read,Glob,Grep,Write
             --allowedTools Read,Glob,Grep,Write
+            --strict-mcp-config
 
       # Exactly one PR comment, or none when the review is clean. Not run on
       # cancel: a superseded review must not post "not reviewed".
