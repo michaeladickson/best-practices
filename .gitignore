@@ -10,3 +10,9 @@ data/digest_inbox/
 # command-center). The script itself is the shareable mechanism.
 data/gh_usage_report.md
 logs/
+
+# Per-PR review scratch files (.github/workflows/pr-review.yml)
+/pr-diff.md
+/pr-review-rules.md
+/pr-review-output.md
+/pr-comment-body.md

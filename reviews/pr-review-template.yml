@@ -45,7 +45,12 @@ jobs:
     runs-on: ubuntu-latest
     # Skip drafts. On `labeled`, review only for `re-review`, so a labelling
     # sweep never buys reviews.
+    # Skip fork PRs: `pull_request` from a fork gets no secrets and a read-only
+    # GITHUB_TOKEN, so the job could neither review nor post its "Not reviewed"
+    # comment, and would fail red. Never switch to `pull_request_target` to get
+    # around this: it hands secrets to a job that checks out untrusted code.
     if: |
+      github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.draft == false &&
       (github.event.action != 'labeled' || github.event.label.name == 're-review')
     timeout-minutes: 20
