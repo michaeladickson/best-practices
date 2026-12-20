@@ -62,6 +62,7 @@ def test_unreadable_alerts_like_stale(monkeypatch, tmp_path, capsys):
                                         "path": str(p), "max_age_days": 9}])
     filed = []
     monkeypatch.setattr(hb, "file_issue", lambda rows: filed.append(rows))
+    monkeypatch.setattr(hb, "run_drift_checks", lambda: [("drift", "SKIPPED", "test")])
     monkeypatch.setattr(hb.sys, "argv", ["check_heartbeats.py"])
     with pytest.raises(SystemExit) as e:
         hb.main()
