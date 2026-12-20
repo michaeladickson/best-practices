@@ -302,10 +302,11 @@ echo "=== Feed instrumentation (yield report, citation discovery, heartbeats, mo
 # All of these are best-effort: a failure warns but never fails the run — the
 # digests and practice updates above are the deliverables, this is telemetry.
 # citation_discovery files feed-candidate issues via local gh auth;
-# check_heartbeats files an issue only when a scheduled job's state is stale.
+# check_heartbeats files an issue only when a scheduled job's state is stale
+# or a local Claude Code task's text differs from its crumbl-ops copy.
 python3 -m digest.feed_report || echo "WARNING: feed report failed" >&2
 python3 -m digest.citation_discovery || echo "WARNING: citation discovery failed" >&2
-python3 scripts/check_heartbeats.py || echo "WARNING: stale heartbeat(s) detected — issue filed" >&2
+python3 scripts/check_heartbeats.py || echo "WARNING: stale heartbeat(s) or scheduled-task drift detected — issue filed" >&2
 # Spend tripwires (report is gitignored — spend data stays out of this public
 # repo; alerts file into command-center). Needs WSL gh with the "user" scope.
 python3 scripts/check_gh_usage.py || echo "WARNING: GH usage tripwire fired or check failed — see above" >&2

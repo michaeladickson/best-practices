@@ -27,6 +27,19 @@ Wired into scripts/run_weekly_digest.sh; safe to run manually anytime.
 
 To add a job: append to CHECKS. Keep max_age comfortably above the cadence
 (weekly job -> 9d) so a single late run doesn't page.
+
+Scheduled-task drift (second section). A job can be alive and still be running
+old text. Claude Code app tasks live at ~/.claude/scheduled-tasks/<task>/SKILL.md;
+the maintained copies live in crumbl-ops .claude/scheduled-prompts/<task>.md on
+origin/main, guarded by crumbl-ops tests. On 2026-12-20 all four depth-review
+tasks were found running their 2026-09-25 text: the 2026-10-06 secret-read clause
+had landed in the repo and never reached the tasks. This section compares each
+pair's body (frontmatter stripped, CRLF and BOM ignored) and files its own issue
+on any difference. Report-only: a task changes only through the scheduled-tasks
+update tool, with Michael's go-ahead. Sync flows repo -> local; when the local
+text is ahead (an open crumbl-ops PR), the fix is merging that PR, not editing
+the task. The issue names tasks and line numbers only, never prompt text: this
+repo is public and the prompts name crumbl-ops databases and cloud accounts.
 """
 import glob
 import json
@@ -84,6 +97,21 @@ CHECKS = [
 REPO = "michaeladickson/best-practices"
 ISSUE_TITLE = "Heartbeat: scheduled job(s) stale"
 
+# --- Scheduled-task drift -------------------------------------------------
+TASKS_DIR = HOME / ".claude" / "scheduled-tasks"
+CRUMBL_OPS = HOME / "crumbl-ops"
+PROMPTS_DIR = ".claude/scheduled-prompts"
+# Declared pairs are checked even when one side is missing, so a deleted task or
+# prompt is drift rather than a silent drop. Any other prompt whose name matches a
+# local task directory is paired automatically.
+DECLARED_TASKS = (
+    "depth-review-database",
+    "depth-review-failure-modes",
+    "depth-review-module-boundaries",
+    "depth-review-tenant-isolation",
+)
+DRIFT_ISSUE_TITLE = "Scheduled-task drift: local task text differs from crumbl-ops"
+
 
 def _newest_mtime(pattern: str):
     paths = glob.glob(pattern)
@@ -135,35 +163,150 @@ def run_checks():
     return results
 
 
-def file_issue(stale_rows):
+def task_body(text: str) -> str:
+    """The part of a task or prompt file after its YAML frontmatter, with CRLF,
+    a BOM and trailing blank lines normalised away. The local frontmatter is app
+    metadata and is not compared."""
+    text = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 3)
+        if end != -1:
+            text = text[end + len("\n---\n"):]
+        elif text.endswith("\n---"):
+            text = ""
+    return text.strip("\n")
+
+
+def _git(*args, timeout=60):
+    # Python calls git.exe directly, so the `ref:path` argument is not
+    # MSYS-mangled even when this script is launched from Git Bash.
+    return subprocess.run(["git", "-C", str(CRUMBL_OPS), *args], capture_output=True,
+                          text=True, encoding="utf-8", errors="replace", timeout=timeout)
+
+
+def _first_difference(a: str, b: str) -> int:
+    al, bl = a.split("\n"), b.split("\n")
+    for i, (x, y) in enumerate(zip(al, bl), 1):
+        if x != y:
+            return i
+    return min(len(al), len(bl)) + 1
+
+
+def run_drift_checks():
+    """[(task, status, detail)]. Statuses: OK / DRIFT / MISSING (one side absent:
+    drift too) / SKIPPED (this machine cannot see one side at all, e.g. the
+    Friday run under WSL, where HOME has no scheduled-tasks directory)."""
+    if not TASKS_DIR.is_dir():
+        return [("scheduled-task drift", "SKIPPED", f"no {TASKS_DIR} on this machine")]
+    if not (CRUMBL_OPS / ".git").exists():
+        return [("scheduled-task drift", "SKIPPED", f"no crumbl-ops checkout at {CRUMBL_OPS}")]
+    note = ""
+    try:
+        fetched = _git("fetch", "-q", "origin", "main")
+        if fetched.returncode != 0:
+            note = " (fetch failed: compared with origin/main as last fetched)"
+    except subprocess.TimeoutExpired:
+        note = " (fetch timed out: compared with origin/main as last fetched)"
+    listing = _git("ls-tree", "--name-only", "origin/main", f"{PROMPTS_DIR}/")
+    if listing.returncode != 0:
+        return [("scheduled-task drift", "SKIPPED",
+                 f"cannot list crumbl-ops origin/main:{PROMPTS_DIR}: "
+                 f"{listing.stderr.strip()[:120]}")]
+    repo_tasks = {Path(p).stem for p in listing.stdout.split() if p.endswith(".md")}
+    local_tasks = {p.parent.name for p in TASKS_DIR.glob("*/SKILL.md")}
+    results = []
+    for task in sorted(set(DECLARED_TASKS) | (repo_tasks & local_tasks)):
+        local = TASKS_DIR / task / "SKILL.md"
+        if task not in repo_tasks:
+            results.append((task, "MISSING",
+                            f"no {PROMPTS_DIR}/{task}.md on crumbl-ops origin/main{note}"))
+            continue
+        if not local.is_file():
+            results.append((task, "MISSING", f"no local task at {local}"))
+            continue
+        shown = _git("show", f"origin/main:{PROMPTS_DIR}/{task}.md")
+        if shown.returncode != 0:
+            results.append((task, "MISSING",
+                            f"cannot read crumbl-ops origin/main copy: "
+                            f"{shown.stderr.strip()[:120]}"))
+            continue
+        repo_body = task_body(shown.stdout)
+        local_body = task_body(local.read_text(encoding="utf-8-sig", errors="replace"))
+        if repo_body == local_body:
+            results.append((task, "OK", f"matches crumbl-ops origin/main{note}"))
+        else:
+            results.append((task, "DRIFT",
+                            f"differs from crumbl-ops origin/main from body line "
+                            f"{_first_difference(repo_body, local_body)} (repo "
+                            f"{len(repo_body.splitlines())} lines, local "
+                            f"{len(local_body.splitlines())}){note}"))
+    return results
+
+
+def _file_once(title, body, what):
     check = subprocess.run(
         ["gh", "issue", "list", "--repo", REPO, "--state", "open",
-         "--search", f'"{ISSUE_TITLE}" in:title', "--json", "number"],
+         "--search", f'"{title}" in:title', "--json", "number"],
         capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check.returncode == 0 and json.loads(check.stdout or "[]"):
-        print("Open heartbeat issue already exists; not duplicating.")
+        print(f"Open {what} issue already exists; not duplicating.")
         return
+    subprocess.run(["gh", "issue", "create", "--repo", REPO,
+                    "--title", title, "--body", body],
+                   capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print(f"Filed {what} issue.")
+
+
+def file_issue(stale_rows):
     body = ("Detected by scripts/check_heartbeats.py during the weekly run.\n\n"
             + "\n".join(f"- **{n}** — {d}" for n, _, d in stale_rows)
             + "\n\nA stale heartbeat means the job has silently stopped firing "
               "(the WM-WeeklyDigest failure mode). An unreadable one means its state "
               "file exists but this check cannot read it, so it could not go stale "
               "either. Check the job's own logs/state, fix, then close this issue.")
-    subprocess.run(["gh", "issue", "create", "--repo", REPO,
-                    "--title", ISSUE_TITLE, "--body", body],
-                   capture_output=True, text=True, encoding="utf-8", errors="replace")
-    print("Filed heartbeat issue.")
+    _file_once(ISSUE_TITLE, body, "heartbeat")
+
+
+def file_drift_issue(drift_rows):
+    body = ("Detected by scripts/check_heartbeats.py. Each local Claude Code task at "
+            "`~/.claude/scheduled-tasks/<task>/SKILL.md` is compared, after its "
+            "frontmatter, with crumbl-ops `" + PROMPTS_DIR + "/<task>.md` on "
+            "origin/main.\n\n"
+            + "\n".join(f"- **{n}** {s}: {d}" for n, s, d in drift_rows)
+            + "\n\nSync flows repo -> local. The crumbl-ops copy is the maintained one "
+              "and its tests guard it. To resolve:\n"
+              "1. Diff the two in a local session (prompt text stays out of this "
+              "public repo).\n"
+              "2. If an open crumbl-ops PR changes the prompt and the local task "
+              "already carries its text, merge that PR.\n"
+              "3. Otherwise update the task to the repo text with the scheduled-tasks "
+              "update tool, after Michael's go-ahead. Never rewrite a task "
+              "automatically.\n\n"
+              "The check re-runs every Tuesday (CC-Heartbeats). Close this issue once "
+              "it reads OK for every task.")
+    _file_once(DRIFT_ISSUE_TITLE, body, "scheduled-task drift")
+
+
+def _print_rows(rows):
+    width = max((len(n) for n, _, _ in rows), default=0)
+    for name, status, detail in rows:
+        print(f"{name:<{width}}  {status:<10} {detail}")
 
 
 def main():
     results = run_checks()
-    width = max(len(n) for n, _, _ in results)
-    for name, status, detail in results:
-        print(f"{name:<{width}}  {status:<10} {detail}")
+    _print_rows(results)
     stale = [r for r in results if r[1] in ("STALE", "UNREADABLE")]
-    if stale:
-        if "--no-issue" not in sys.argv:
+    print("\nScheduled-task drift (local task vs crumbl-ops origin/main):")
+    drift_rows = run_drift_checks()
+    _print_rows(drift_rows)
+    drift = [r for r in drift_rows if r[1] in ("DRIFT", "MISSING")]
+    if "--no-issue" not in sys.argv:
+        if stale:
             file_issue(stale)
+        if drift:
+            file_drift_issue(drift)
+    if stale or drift:
         sys.exit(1)
 
 
