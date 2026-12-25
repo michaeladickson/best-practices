@@ -125,9 +125,13 @@ integrity, digest 2026-08-20).
 - **Add deliberate friction where judgment matters.** A manual verification step or a required human override on high-stakes work keeps the human deciding rather than approving.
 - **Make the agent cheap to steer.** The less effort it takes to direct, inspect and correct an agent, the more a human delegates while still supervising.
 
+### 7. Ratify agent-inferred behavior into specifications before merging
+When an agent fills requirements gaps or responds to conversational steering, those implementation choices remain inferred rather than permanently specified. If they are left undocumented, subsequent agent runs or refactors will re-infer those behaviors differently and create silent regressions. Review pull requests for unprompted edge-case choices and codify accepted behaviors into regression tests or contract specifications before merging.
+- Inspect AI pull requests for unprompted implementation choices and convert accepted inferred behaviors into explicit regression tests before approval.
+
 ### Theme C — Validation in a real environment
 
-### 7. Validate in a real environment — "looks done" is not done
+### 8. Validate in a real environment — "looks done" is not done
 The validation loop is central to agentic dev: code should be run, tested, and where
 relevant deployed to an ephemeral environment before it's trusted (digest 2026-04-26;
 "81% PR acceptance" came from environment-based validation, not better prompts).
@@ -139,7 +143,7 @@ the actual diff read). Agents will confidently assert success they didn't achiev
 - **Test adversarially.** Hostile simulations and non-ideal conditions surface the edge cases ordinary validation misses.
 - **Check UI output the way a user sees it.** Screenshots from fixed viewpoints against references catch layout that passes functional tests; the accessibility tree checks names, roles and states. A GUI-driving agent does best with both plus the DOM.
 
-### 8. Re-validate when anything underneath changes
+### 9. Re-validate when anything underneath changes
 A model upgrade is a behavior change even when benchmarks improve. Re-run the critical
 paths; the "AI Upgrade Trap" is regression introduced by a version bump nobody treated
 as a deploy.
@@ -149,13 +153,17 @@ as a deploy.
 - **Prove behavioral equivalence after a translation.** Translated code can pass the tests and still behave differently; fuzzing and program analysis find it.
 - **Benchmark against your own work.** Public benchmarks miss large-context, enterprise-shaped tasks; build evals from your own.
 
-### 9. Assert final outcomes instead of evidence in generated tests
+### 10. Assert final outcomes instead of evidence in generated tests
 Verify that generated tests assert terminal state changes or user outcomes rather than proxy evidence like DOM visibility, URL paths, or HTTP status codes. A test that asserts superficial evidence stays green when features break because the proxy remains true even after the underlying user goal fails. Require assertions to validate what happens when an action completes, such as database mutations or verified state transitions.
 - Review AI-generated test suites and rewrite assertions that check proxy conditions (like element visibility or URL patterns) to check terminal state changes instead.
 
+### 11. Use non-interactive logpoints instead of interactive breakpoints
+Interactive debuggers that stop at breakpoints cause autonomous coding agents to hang indefinitely because shell tools wait synchronously for command completion without an interactive input stream. Equip agents with debuggers supporting batch mode and logpoints to trace variables during execution in a single pass without stalling the process or cluttering code with print statements.
+- Configure the agent's debugging toolchain and instructions to execute in batch mode using non-interactive logpoints rather than interactive breakpoints.
+
 ### Theme D — Automated review as a gate
 
-### 10. Automated review as a gate, not a replacement
+### 12. Automated review as a gate, not a replacement
 Layered/multi-agent review (e.g. Claude Code Review) examines diffs within the full
 codebase, ranks findings by severity, and catches subtle bugs at a low false-positive
 rate (digest 2026-03-27). Use it as a *first-pass gate* — it raises signal — but keep
@@ -172,7 +180,7 @@ How the Claude Code team runs it (Anthropic, 2026-10-15), with the numbers that 
 - **Every finding blocks until answered.** Fix it or resolve the thread with a reason; a later commit that fixes it clears it. Security findings block the same way.
 - **Fix repeat findings at the source.** Change the lint rule, the skill or `CLAUDE.md`, not each finding.
 
-### 11. Build the review pipeline out of independent verifiers
+### 13. Build the review pipeline out of independent verifiers
 The recurring pattern across every source: the thing that generates must not be the
 thing that accepts.
 
@@ -189,13 +197,13 @@ thing that accepts.
 - **A gate at the merge queue.** Release-readiness review against production requirements and cross-repo dependencies, emitting BLOCK / caution / safe.
 - **Keep a slop registry.** Track recurring anti-patterns (over-engineering, misaligned architecture, non-existent API calls) so detection compounds instead of restarting each review.
 
-### 12. Enforce correctness with compiler-level checks for agent code
+### 14. Enforce correctness with compiler-level checks for agent code
 Agents often write unpredictable code and generate their own tests, which can be flawed. Implement correctness checks enforced by the compiler, operating outside the agent's zone of trust, to catch issues like race conditions at compile time and provide instant feedback.
 - Implement compiler-enforced guardrails to catch agent-introduced bugs in distributed systems before runtime.
 
 ### Theme E — Keeping changes reviewable
 
-### 13. Extend existing governance to agent-run pipeline steps
+### 15. Extend existing governance to agent-run pipeline steps
 Agents can execute whole CI/CD stages, not just author code. When they do, the
 pipeline's audit trail and human oversight have to cover agent actions too, or the
 governance you already built silently stops applying. Frameworks like AC/DC
@@ -203,13 +211,13 @@ governance you already built silently stops applying. Frameworks like AC/DC
 late checkpoint. The same holds when agents run the whole lifecycle, from spec through
 deployment.
 
-### 14. Review the plan and tests, not the lines
+### 16. Review the plan and tests, not the lines
 At AI volume, often an order of magnitude more code, line-by-line review does not
 scale. Spend human review on the agent's plan, the tests it wrote, and changes to
 load-bearing structure such as schemas; let automated checks hold the implementation
 to those.
 
-### 15. Keep diffs small and scoped
+### 17. Keep diffs small and scoped
 Big-bang AI diffs are unreviewable, so they get rubber-stamped — that's how slop
 merges. Constrain each change to one concern, fitting existing conventions. Small
 diffs make the review checklist and the reasoning defense (*Make the agent defend its
@@ -219,12 +227,12 @@ reasoning*, above) actually tractable.
 - **Small solution, complete change.** The shortest diff is the shortest one that still reaches every caller, test, fixture and config it breaks. Before editing a shared function, grep its callers and fix the root cause there once. Never trimmed: validation at trust boundaries, error handling that prevents data loss, security.
 - **Name a known shortcut where it lives.** A comment of the form `shortcut: <the limit>, <when to upgrade>` keeps a deliberate limit from reading as an oversight in the next review.
 
-### 16. Enforce architectural boundaries in CI
+### 18. Enforce architectural boundaries in CI
 Write the architecture's rules as tests (`pytest-archon` and similar) and gate on
 them, so code that is functionally correct but crosses a layer or dependency boundary
 fails the build instead of accruing comprehension debt.
 
-### 17. Stop the self-correction spiral
+### 19. Stop the self-correction spiral
 When a model starts re-fixing its own output in a loop (digest 2026-04-26), it rarely
 recovers in-context and it burns tokens while drifting. Cut it: `Esc Esc` / `/rewind`
 to before the spiral, re-spec, and retry — don't keep arguing with it. (See
@@ -233,7 +241,7 @@ to before the spiral, re-spec, and retry — don't keep arguing with it. (See
 - **Put stop conditions in the loop design.** Explicit acceptance criteria, success metrics and a human sign-off point. Defining "done" for an agent loop matters as much as for a human task, and it's what prevents open-ended burn.
 - **Cap review-and-fix rounds between an agent author and an agent reviewer.** They keep each other busy: one Claude Code PR ran 50+ rounds overnight, and about 59% of repeat flags were pre-existing code. Anthropic's fix: after three rounds the reviewer asks the author to rethink the approach, later passes read only the new diff, no finding is repeated, and a bug is named as a class so one round fixes every instance. Internal PRs passing after one round: 65% → 78%; needing five or more: 8.9% → 1.5%.
 
-### 18. Consider regenerating rather than maintaining
+### 20. Consider regenerating rather than maintaining
 Where the spec is the real artifact, update the spec and re-generate instead of
 hand-patching generated code. It moves the review burden to the specification and
 stops manual edits accreting into debt. Applies to genuinely spec-driven components,
@@ -241,7 +249,7 @@ not to everything.
 
 ### Theme F — Agent architecture and harness
 
-### 19. Treat the harness as the engineering problem
+### 21. Treat the harness as the engineering problem
 Output quality is a property of the harness as much as the model: integrated
 evaluation loops feeding runtime results back to the agent are what drive
 improvement.
@@ -262,7 +270,7 @@ improvement.
 
 ### Theme G — Blast radius, permissions, and supply chain
 
-### 20. Human-in-the-loop for irreversible / high-blast-radius actions
+### 22. Human-in-the-loop for irreversible / high-blast-radius actions
 The data-loss catastrophe was a destructive action with no gate (digest 2026-03-27).
 Never let an agent run migrations, deletes, prod writes or money movement unsupervised;
 write what is destructive and load-bearing into `CLAUDE.md` / `knowledge/`, and still
@@ -274,14 +282,14 @@ live in [Agent Action Safety](../ai-safety/agent-action-safety.md).
 - **Agent approval never counts as a person's; approvals cover one commit.** A commit the system cannot vouch for (an agent push, a hand-resolved merge) needs re-approval. Reverts and incidents are the guardrail: Claude Code's merged PRs more than doubled June to September 2026 while the reverted share fell by over 40%.
 - **Build rollback into every agent workflow.** Any agent action with real-world impact gets an immediate, verifiable rollback.
 
-### 21. Treat every external input as hostile
+### 23. Treat every external input as hostile
 An agent cannot distinguish its operator's instructions from instructions embedded in
 a GitHub issue, a web page, or a document it reads. Indirect prompt injection is the
 default threat model, not an edge case.
 
 - **Sanitize external text before the agent reads it.** A Slack message or an issue description can be read as an instruction to call a tool; separate the user's intent from anything executable before it reaches the agent.
 
-### 22. Give agents their own identity and least-privilege permissions
+### 24. Give agents their own identity and least-privilege permissions
 Agents inheriting a human's or a service account's broad permissions create an
 "identity vacuum" — a large attack surface with no attribution.
 
@@ -294,7 +302,7 @@ environments included), egress control and credentials kept out of context live 
 by default*, *Isolate agent-generated code execution within hardened sandboxes*,
 *Control every path out of the environment*, *Give every agent a verifiable identity*.
 
-### 23. Secure the toolchain and everything the agent installs
+### 25. Secure the toolchain and everything the agent installs
 The attack surface moved upstream: IDE extensions, agent platforms and developer
 workstations are now weaponized supply-chain targets.
 
@@ -310,7 +318,7 @@ workstations are now weaponized supply-chain targets.
 
 ### Theme H — Ownership, governance, accountability
 
-### 24. Name an owner for every deployed agent
+### 26. Name an owner for every deployed agent
 Unowned agents become haunted houses — stale policies, rotted instructions, nobody
 accountable for the output. An "Agent Owner's Card" (purpose, context, health,
 owner) makes ownership visible.
@@ -324,7 +332,7 @@ owner) makes ownership visible.
 - **Set a policy on accepting AI-generated contributions**, internal and external: full code, or only reproducible bug reports and test cases?
 - **Regulatory accountability is arriving.** The EU Cyber Resilience Act imposes documentation duties whoever, or whatever, wrote the code; open standards work (e.g. Appia Foundation) is building verifiability.
 
-### 25. Measure the cleanup tax, not just velocity
+### 27. Measure the cleanup tax, not just velocity
 "2x velocity" is meaningless if rework doubles too. Intercom paired Claude Code with
 deep telemetry — invocations, sessions, dashboards (digest 2026-04-26). Track rework:
 how often AI-authored code is reverted, hot-fixed, or refactored shortly after merge.
@@ -335,7 +343,7 @@ not a side effect — prefer the simplest solution a human can maintain.
 - **Tie activity to business outcomes.** AI business observability counters "tokenmaxxing" — spend that looks like progress.
 - **Measure the team, not the individual.** One person's AI speedup that leaves others reviewing or untangling the output is not a gain.
 
-### 26. Instrument the agent, not just the output
+### 28. Instrument the agent, not just the output
 Agent failures are usually silent: drift, looping, inefficient consumption, no crash
 and no alert. Traditional log-based debugging doesn't reach them.
 
@@ -384,6 +392,8 @@ Saved articles synthesized here (full summaries in `data/digest_knowledge/`):
 - **ponytail** skill (DietrichGebert/ponytail, MIT) — the smallest-complete-change ladder and the `shortcut:` comment form. Rules read from `skills/ponytail/SKILL.md`; the plugin was not installed (it adds hooks and a per-turn ledger). Integrated by hand 2026-12-20.
 - **doubt-driven-development** skill (addyosmani/agent-skills, MIT) — artifact plus contract without the claim, the finding-classification order, and the no-actionable-findings stop signal. Integrated by hand 2026-12-20.
 
+- **An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead** (The New Stack) — use non-interactive logpoints instead of interactive breakpoints. Digest: 2026-12-26.
+- **Hyrum’s law: When AI coding choices become dependencies** (The New Stack) — ratify agent-inferred behavior into specifications before merging. Digest: 2026-12-23.
 - **AI-generated tests: When they verify and when they lie** (The New Stack) — assert final outcomes instead of evidence in generated tests. Digest: 2026-12-11.
 - **Quoting Prompting Claude Fable 5.2** (Simon Willison) — grant codebase ownership in prompts to trigger refactoring. Digest: 2026-11-10.
 - **AWS’s Hydro team wants the compiler to catch coding agents’ mistakes** (The New Stack) — compiler-level correctness checks. Digest: 2026-10-30.
