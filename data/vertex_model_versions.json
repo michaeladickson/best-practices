@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-18 23:05 UTC",
+  "fetched_at": "2026-12-25 23:06 UTC",
   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions",
-  "page_rows": 65,
+  "page_rows": 66,
   "callers": {
     "michaeladickson/crumbl-ops": [
       "gemini-3.5-flash",
@@ -133,6 +133,11 @@
       "replacement": ""
     },
     "gemini-helium": {
+      "section": "Models available for shorter availability periods",
+      "retirement": "No retirement date announced",
+      "replacement": ""
+    },
+    "gemini-helium-cyber-permissive": {
       "section": "Models available for shorter availability periods",
       "retirement": "No retirement date announced",
       "replacement": ""
